@@ -6,6 +6,7 @@
 
 ```
 tools/
+├── intent_analyzer.py          # ★ 输入结构化分析器（v4.0 核心）
 ├── context_builder.py          # ★ 项目上下文构建器（企业级核心）
 ├── code_quality_checker.py     # 代码质量检查工具
 ├── automated_tester.py         # 自动化测试工具
@@ -15,7 +16,35 @@ tools/
 
 ## 工具说明
 
-### 0. 项目上下文构建器（★ 企业级核心工具）
+### 0. 输入结构化分析器（★ v4.0 核心工具）
+
+**文件:** `intent_analyzer.py`
+
+**功能:**
+- 启发式抽取 ICP 的 7 个槽位（目标/范围/约束/上下文/验收/优先级/明确度）
+- 检测模糊词与歧义信号（目标/行为/边界/约束/验收歧义）
+- 依据「清晰度 × 影响面 × 可逆性」给出自适应澄清档位（D0 直通 / D1 轻量确认 / D2 结构化澄清 / D3 升级证伪）
+- 根据触发词生成隐含假设清单提示，并输出 ≤5 条阻塞性建议问题
+- 生成 Markdown 解码工作单骨架，支持 `--json` 结构化输出
+
+**使用方法:**
+```bash
+# 直接分析一段需求
+python tools/intent_analyzer.py "给用户中心加个手机号更新功能，简单点就行"
+
+# 输出 JSON（便于集成）
+python tools/intent_analyzer.py --json "修复 src/auth.py 的 SQL 注入，保持向后兼容"
+
+# 从文件读取
+python tools/intent_analyzer.py --file request.txt
+
+# 管道输入
+echo "优化一下订单查询" | python tools/intent_analyzer.py
+```
+
+**定位说明:** 纯标准库、无外部依赖，属启发式辅助工具，用于「把该问的问出来、把该查的标出来」，不能替代语义理解。最终意图以 AI 解码 + 使用者确认为准。完整方法见 `references/input-comprehension.md`。
+
+### 1. 项目上下文构建器（★ 企业级核心工具）
 
 **文件:** `context_builder.py`
 
@@ -40,7 +69,7 @@ python tools/context_builder.py . --max-files 100
 
 **适用场景:** 新接手项目、AI首次接触代码库、大项目开始一个新模块之前。生成结果建议人工修订关键信息后，固化到项目的认知文件体系中。
 
-### 1. 代码质量检查工具
+### 2. 代码质量检查工具
 
 **文件:** `code_quality_checker.py`
 
@@ -81,7 +110,7 @@ AI智能体5级用法工作流 - 代码质量报告
 总体评分: 85.0%
 ```
 
-### 2. 自动化测试工具
+### 3. 自动化测试工具
 
 **文件:** `automated_tester.py`
 
@@ -127,7 +156,7 @@ AI智能体5级用法工作流 - 自动化测试报告
 总体成功率: 96.0%
 ```
 
-### 3. 项目初始化工具
+### 4. 项目初始化工具
 
 **文件:** `project_initializer.py`
 
@@ -309,6 +338,9 @@ pip install -i https://pypi.tuna.tsinghua.edu.cn/simple black
 **A:** 修改工具源代码或使用配置文件添加自定义规则。
 
 ## 更新日志
+
+### v1.1.0 (2026-12-25)
+- 新增 intent_analyzer.py（输入结构化分析器，配合 SKILL.md v4.0）
 
 ### v1.0.0 (2026-09-01)
 

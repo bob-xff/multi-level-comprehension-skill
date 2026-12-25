@@ -606,6 +606,8 @@ class AuthService:
 
 ## 工具适配指南
 
+> v4.0 提示：动手前请先按 `references/input-comprehension.md` 完成输入解码（三层意图 / 7 槽位 / 隐含假设清单 / 自适应档位）；完整 20+ 工具适配示例见 `references/tool-adaptation.md`。
+
 ### 通用原则
 
 无论使用哪种AI工具，以下原则都适用：
@@ -748,4 +750,4 @@ class AuthService:
 
 ---
 
-*最后更新：2026年9月*
+*最后更新：2026年12月（随 SKILL.md v4.0 同步）*

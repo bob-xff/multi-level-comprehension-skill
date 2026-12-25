@@ -1,6 +1,6 @@
-# Codex 工作流辅助脚本
+# 工作流辅助脚本与模板
 
-本目录包含使用Codex工作流时的辅助脚本和工具。
+本目录包含 ai-agent-workflow 的提示词模板、检查清单与辅助工具（适用于所有 AI 编程工具，非仅限 Codex）。
 
 ## 目录结构
 
@@ -29,10 +29,13 @@ scripts/
 
 根据任务类型选择对应的模板：
 
+- `clarify-intent.md` - ★ 输入解码工作单（v4.0，模糊需求/不可逆操作先填）
 - `new-feature.md` - 新功能开发模板
 - `bug-fix.md` - Bug修复模板
 - `refactor.md` - 代码重构模板
 - `architecture.md` - 架构设计模板
+
+辅助工具见 `tools/README.md`，其中 `tools/intent_analyzer.py` 可辅助拆解输入、评估清晰度并生成解码工作单骨架。
 
 ### 3. 验证结果
 
@@ -204,4 +207,4 @@ scripts/
 
 ---
 
-*最后更新：2026年9月*
+*最后更新：2026年12月（随 SKILL.md v4.0 同步）*

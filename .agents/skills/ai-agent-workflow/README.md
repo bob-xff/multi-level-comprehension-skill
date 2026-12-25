@@ -1,6 +1,7 @@
-# AI智能体5级用法工作流 Skill（企业级增强版 v3.0）
+# AI智能体5级用法工作流 Skill（v4.0 · 输入深度理解版）
 
-> **v3.0 核心升级：** 新增项目认知注入、需求澄清协议（Clarify Protocol）、自我审查（Self-Review）、分层上下文（L0-L2）、ADR 模板等企业级能力。详见 [CHANGELOG.md](CHANGELOG.md)。
+> **v4.0 核心升级：** 新增输入深度理解协议（ICP）——三层意图解码、7 槽位结构化、编号隐含假设清单、歧义分类与证据分级、自适应澄清档位 D0-D3、提问预算与停止条件、常见误读防线；配套 `intent_analyzer.py` 与输入解码工作单。详见 [CHANGELOG.md](CHANGELOG.md)。
+> **v3.0 能力：** 项目认知注入、需求澄清协议、自我审查、分层上下文（L0-L2）、ADR 模板、AGENTS.md 对接。
 
 ## 📁 目录结构
 
@@ -10,8 +11,9 @@ ai-agent-workflow/
 ├── README.md                        # 使用说明
 ├── CHANGELOG.md                     # 版本变更日志
 ├── assets/
-│   └── quick-reference.md           # 快速参考卡
+│   └── quick-reference.md           # 快速参考卡（含 v4.0 速查）
 ├── references/
+│   ├── input-comprehension.md       # ★ 输入深度理解指南（v4.0 核心）
 │   ├── detailed-guide.md            # 详细指南
 │   ├── project-brief-template.md    # ★ 项目认知文件模板（四件套）
 │   ├── adr-template.md              # ★ 架构决策记录（ADR）模板
@@ -21,6 +23,7 @@ ai-agent-workflow/
 └── scripts/
     ├── README.md                    # 脚本说明
     ├── templates/                   # 提示词模板
+    │   ├── clarify-intent.md       # ★ 输入解码工作单（v4.0 新增）
     │   ├── new-feature.md          # 新功能开发模板
     │   ├── bug-fix.md             # Bug修复模板
     │   ├── refactor.md            # 代码重构模板
@@ -30,6 +33,7 @@ ai-agent-workflow/
     │   ├── testing.md             # 测试验证清单
     │   └── security.md            # 安全检查清单
     └── tools/                       # 自动化工具
+        ├── intent_analyzer.py      # ★ 输入结构化分析器（v4.0 新增）
         ├── context_builder.py      # ★ 项目上下文构建器
         ├── code_quality_checker.py # 代码质量检查
         ├── automated_tester.py     # 自动化测试
@@ -39,6 +43,15 @@ ai-agent-workflow/
 ---
 
 ## 🚀 快速开始
+
+### 0. 任何任务：先做输入解码（v4.0 核心能力）
+
+```bash
+# 辅助评估输入清晰度、抽取 7 槽位、提示隐含假设与阻塞性问题
+python scripts/tools/intent_analyzer.py "给用户中心加个手机号更新功能，简单点就行"
+```
+
+让 AI 按 `scripts/templates/clarify-intent.md` 输出：三层意图 → 7 槽位 → 编号隐含假设清单 → 按 D0-D3 档位决定澄清强度。完整方法见 `references/input-comprehension.md`。
 
 ### 1. 新项目/大项目：先做认知注入（v3.0 核心能力）
 
@@ -429,4 +442,4 @@ max_tokens: 4096
 
 ---
 
-*最后更新：2026年9月1日*
+*最后更新：2026年12月（v4.0）*

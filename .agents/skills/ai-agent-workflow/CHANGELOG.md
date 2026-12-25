@@ -7,6 +7,36 @@
 
 ---
 
+## [4.0.0] - 2026-12-25
+
+### 🎉 重大变更：输入深度理解版（Input Deep Comprehension）
+
+v3.0 解决了「让 AI 理解项目」，v4.0 补上更前置的一环：**让 AI 深度解码使用者的输入**。代码审查审不出「需求理解得对不对」，方向错了全盘返工。本版把「听懂人话」从经验变成可执行协议，并同步修复全仓文档版本不一致问题。
+
+#### 新增
+- ✨ **输入深度理解协议（ICP）**：三层意图解码（表层/情境/深层价值）→ 7 槽位结构化 → 编号隐含假设清单 → 歧义五分类 + 证据分级 L0-L3 → 自适应澄清档位 D0-D3 → 提问预算与停止条件 → 常见误读防线
+- ✨ **黄金法则升级为 4 条**：新增「法则一：输入先解码」
+- ✨ **AGENTS.md 对接与指令层级**：明确 chat 指令 > 就近 AGENTS.md > 根认知文件 > 通用惯例的冲突裁决顺序
+- ✨ **七步工作流增强**：步骤 2 升级为「输入解码与需求澄清」，步骤 6 引入 L2 证据门槛
+- 🛠️ **新工具 intent_analyzer.py**：启发式 7 槽位抽取、模糊词/歧义检测、清晰度评分、D0-D3 档位建议、生成解码工作单骨架（支持 `--json`）
+- 📄 **新参考文档**：`references/input-comprehension.md`（完整方法论 + REQCLARIFYBENCH / Context Engineering / SDD / grill-me 等业界映射 + 端到端示例）
+- 📄 **新模板**：`scripts/templates/clarify-intent.md`（可直接填写的输入解码工作单，含交接契约）
+
+#### 优化
+- ♻️ **Clarify Protocol 升级**：假设清单显式编号、澄清问题带 2-4 候选与推荐默认、支持「全部按默认」一键通过、按 D0-D3 档位自适应
+- ♻️ **SKILL.md frontmatter 重写**：符合 Agent Skills 规范，明确触发条件与排除项
+- ♻️ **工具适配速查现代化**：补充 Claude Code、Gemini CLI、Trae、Qoder、OpenCode 等 2026 生态工具
+
+#### 修复（文档一致性）
+- 🐛 **版本脱节**：根目录 `README.md`、`assets/quick-reference.md`、`references/detailed-guide.md` 停留在 v2.0，全部同步至 v4.0
+- 🐛 **失效引用**：移除 README 中并不存在的 `docs/api.md`、`docs/deploy.md`
+- 🐛 **过时规划**：`CHANGELOG.md` 的「版本规划」仍停在 2.1.0/2.2.0，更新为 v4.x 规划
+
+#### 参考的业界实践
+Anthropic《Effective Context Engineering for AI Agents》(2025.9)、GitHub Spec Kit / Kiro Spec-Driven Development、REQCLARIFYBENCH (ACM 2026)、`grill-me` clarifying/grilling 拆分与证据分级、AGENTS.md 开放标准（Linux Foundation AAIF）。
+
+---
+
 ## [3.0.0] - 2026-09-18
 
 ### 🎉 重大变更：企业级增强版
@@ -156,23 +186,16 @@ ai-agent-workflow/
 
 ## 版本规划
 
-### [2.1.0] - 计划中
+### [4.1.0] - 规划中
 
 #### 计划新增
-- 🔧 **自动化脚本**：添加代码格式检查和安全扫描脚本
-- 📊 **质量指标**：定义可量化的质量指标体系
-- 📚 **培训材料**：添加新手入门和进阶教程
+- 🔧 **intent_analyzer 增强**：接入可选 LLM 语义解码，补充跨轮假设状态追踪
+- 📊 **澄清效果度量**：定义「假设命中率 / 澄清轮次 / 返工率」等可量化指标
+- 📚 **场景化示例库**：按业务域（电商/金融/SaaS）补充输入解码范例
 
 #### 计划优化
-- ♻️ **模板优化**：添加填写示例和使用案例
-- ♻️ **检查清单优化**：添加优先级标记和自动化建议
-
-### [2.2.0] - 规划中
-
-#### 计划新增
-- 🤖 **CI/CD集成**：添加持续集成/持续部署指南
-- 📈 **度量监控**：添加使用效果度量机制
-- 👥 **团队协作**：添加角色定义和协作流程
+- ♻️ **工具适配**：跟进 AGENTS.md / SKILL.md / MCP 规范的新变化
+- ♻️ **检查清单**：与 ICP 停止条件、L2 证据门槛进一步联动
 
 ---
 
