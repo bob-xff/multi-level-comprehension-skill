@@ -84,3 +84,6 @@ temp/
 test_report.json
 quality_report_*.txt
 test_report_*.txt
+
+# WorkBuddy project data
+.workbuddy/
